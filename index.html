@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoteNow | Gestion d'élection</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="app-header">
+            <div>
+                <p class="eyebrow">Université Iba Der Thiam de Thiès — UFR SET</p>
+                <h1>🗳️ VoteNow</h1>
+                <p class="subtitle">Élection du Résponsable de la classe - LGI2</p>
+            </div>
+            <div class="header-cta">
+                <button class="btn btn-success" onclick="navigateTo('vote')">Voter maintenant</button>
+            </div>
+        </header>
+
+        <nav class="main-nav">
+            <button id="btn-accueil" class="nav-btn active" type="button">Accueil</button>
+            <button id="btn-admin" class="nav-btn" type="button">Administration</button>
+            <button id="btn-vote" class="nav-btn" type="button">Voter</button>
+            <button id="btn-resultats" class="nav-btn" type="button">Résultats</button>
+        </nav>
+
+        <main class="content">
+            <section id="section-accueil" class="section active">
+                <h2>Bienvenue sur VoteNow</h2>
+                <p class="intro-text">
+                    Organisez et suivez une élection simplement. Ajoutez des candidats, laissez les étudiants voter et consultez les résultats en temps réel, le tout dans votre navigateur.
+                </p>
+                <div class="stats-container">
+                    <article class="stat-card">
+                        <h3 id="stat-candidates">0</h3>
+                        <p>Candidats inscrits</p>
+                    </article>
+                    <article class="stat-card">
+                        <h3 id="stat-votes">0</h3>
+                        <p>Votes enregistrés</p>
+                    </article>
+                    <article class="stat-card">
+                        <h3 id="stat-voters">0</h3>
+                        <p>Électeurs uniques</p>
+                    </article>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn btn-primary" type="button" onclick="navigateTo('admin')">Gérer les candidats</button>
+                    <button class="btn btn-success" type="button" onclick="navigateTo('vote')">Passer au vote</button>
+                    <button class="btn btn-info" type="button" onclick="navigateTo('resultats')">Voir les résultats</button>
+                </div>
+            </section>
+
+            <section id="section-admin" class="section">
+                <h2>Administration des candidats</h2>
+                <p class="section-description">
+                    Ajoutez ou supprimez des candidats. Chaque entrée exige un nom et un slogan/programme.
+                </p>
+                <div id="admin-message-container"></div>
+                <div class="form-container">
+                    <h3>Créer un candidat</h3>
+                    <form id="form-add-candidate">
+                        <div class="form-group">
+                            <label for="input-candidate-name">Nom du candidat *</label>
+                            <input id="input-candidate-name" class="form-input" type="text" placeholder="Ex : Fatou Sall" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="input-candidate-slogan">Slogan / Programme *</label>
+                            <textarea id="input-candidate-slogan" class="form-input" rows="3" placeholder="Ex : Ensemble pour une classe unie" required></textarea>
+                        </div>
+                        <button class="btn btn-primary" type="submit">➕ Ajouter</button>
+                    </form>
+                </div>
+                <div class="candidates-section">
+                    <h3>Liste des candidats</h3>
+                    <div id="admin-candidates-list" class="candidates-grid"></div>
+                </div>
+            </section>
+
+            <section id="section-vote" class="section">
+                <h2>Formulaire de vote</h2>
+                <p class="section-description">
+                    Saisissez votre identifiant (matricule ou nom) puis choisissez un candidat. Un seul vote par identifiant est autorisé.
+                </p>
+                <div id="vote-message-container"></div>
+                <div class="form-container">
+                    <form id="form-vote">
+                        <div class="form-group">
+                            <label for="input-voter-id">Votre identifiant / matricule *</label>
+                            <input id="input-voter-id" class="form-input" type="text" placeholder="Ex : ETU2024001 ou votre nom" required>
+                            <small class="form-help">Utilisé pour empêcher le double vote.</small>
+                        </div>
+                        <div class="form-group">
+                            <label>Candidat choisi *</label>
+                            <div id="vote-candidates-list" class="vote-options-container"></div>
+                        </div>
+                        <button class="btn btn-success btn-large" type="submit">✅ Valider mon vote</button>
+                    </form>
+                </div>
+            </section>
+
+            <section id="section-resultats" class="section">
+                <h2>Résultats de l'élection</h2>
+                <p class="section-description">Mise à jour immédiate après chaque vote.</p>
+                <div id="results-container"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 VoteNow — Projet pédagogique Licence 2 Informatique</p>
+            <p>Université Iba Der Thiam de Thiès </p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
